@@ -2,7 +2,7 @@
 import SiteLayout from '../../layouts/SiteLayout.astro';
 import { trainings } from '../../data/trainings';
 ---
-<SiteLayout lang="tr" title="Kurumsal Eğitim | Ayti.Tech" description="Cloud, DevOps ve platform engineering alanlarında kuruma özel, uygulamalı teknik eğitim programları.">
+<SiteLayout lang="tr" title="Kubernetes, DevOps ve Cloud Eğitimleri | Ayti.Tech" description="Kubernetes, Docker, Azure, AWS ve DevOps eğitimleri. Canlı lab ortamlı, kuruma özel programlar; uzaktan veya yerinde.">
 	<section class="training-hero"><div class="container"><p class="eyebrow">Training & Enablement</p><h1>Bilgiyi<br />ekibinize<br />yerleştirin.</h1><p>Hazır sunum paketleri değil, bağlamınıza göre tasarlanan ve gerçek pratikle pekişen teknik programlar.</p></div></section>
 	<section class="section format"><div class="container format-grid"><div><p class="eyebrow">Program tasarımı</p><h2 class="section-heading">Öğrenme hedefinden çalışan pratiğe.</h2></div><ol><li><b>İhtiyaç analizi</b><span>Ekip rolleri, mevcut yetkinlik ve iş hedefleri.</span></li><li><b>Özel müfredat</b><span>Doğru derinlik, örnekler ve uygulama senaryoları.</span></li><li><b>Uygulamalı öğrenme</b><span>Canlı lab, workshop, hackathon ve ofis saatleri.</span></li><li><b>Gelişim takibi</b><span>Değerlendirme, geri bildirim ve sonraki adımlar.</span></li></ol></div></section>
 	<section class="section catalogue"><div class="container"><p class="eyebrow">Eğitim kataloğu</p><h2 class="section-heading">Temelden production pratiğine.</h2><div class="catalogue-grid">{trainings.map((item, index) => <a href={`/tr/training/${item.slug}`}><span>{String(index + 1).padStart(2, '0')} · {item.code}</span><h3>{item.tr.title}</h3><p>{item.duration} gün · {item.level}</p></a>)}</div></div></section>

@@ -2,7 +2,7 @@
 import SiteLayout from '../layouts/SiteLayout.astro';
 import { trainings } from '../data/trainings';
 ---
-<SiteLayout lang="en" title="Enterprise Training | Ayti.Tech" description="Custom, hands-on cloud, DevOps and platform engineering training.">
+<SiteLayout lang="en" title="Kubernetes, DevOps & Cloud Training | Ayti.Tech" description="Hands-on Kubernetes, Docker, Azure, AWS and DevOps training. Custom programmes with live labs, remote or onsite.">
 	<section class="hero"><div class="container"><p class="eyebrow">Training & Enablement</p><h1>Make knowledge<br />part of the team.</h1><p>Programmes designed around your context and reinforced through real practice.</p></div></section>
 	<section class="section process"><div class="container grid"><div><p class="eyebrow">Programme design</p><h2 class="section-heading">From learning goals to working practice.</h2></div><ol><li><b>Needs assessment</b><span>Roles, current capability and business goals.</span></li><li><b>Custom curriculum</b><span>The right depth, examples and scenarios.</span></li><li><b>Hands-on learning</b><span>Live labs, workshops, hackathons and office hours.</span></li><li><b>Growth tracking</b><span>Assessment, feedback and next steps.</span></li></ol></div></section>
 	<section class="section catalogue"><div class="container"><p class="eyebrow">Training catalogue</p><h2 class="section-heading">From foundations to production practice.</h2><div class="items">{trainings.map((item,i)=><a href={`/training/${item.slug}`}><span>{String(i+1).padStart(2,'0')} · {item.code}</span><h3>{item.en.title}</h3><p>{item.duration} days · {item.level}</p></a>)}</div></div></section>

@@ -8,7 +8,7 @@ const services = [
 	{ number:'03', title:'Training & Enablement', text:'Hands-on enterprise training, workshops and coaching grounded in production systems.', color:'signal' },
 ];
 ---
-<SiteLayout lang="en" title="Ayti.Tech | Cloud, DevOps and Technical Training" description="Ayti.Tech designs, delivers and transfers cloud, platform engineering and DevOps capabilities.">
+<SiteLayout lang="en" title="Cloud & DevOps Consulting and Training | Ayti.Tech" description="Cloud & DevOps consulting, Kubernetes training and platform engineering for EU and TR teams. Production-grounded, hands-on delivery.">
 	<section class="hero"><div class="container hero-grid"><div class="reveal"><p class="eyebrow">Cloud · DevOps · Platform Engineering</p><h1>We make<br />technology<br />work.</h1></div><div class="hero-side reveal"><p>Engineering, operations and training that move strategy into production.</p><div class="hero-actions"><a class="button" href="/services">Explore services <span>→</span></a><a href="#proof">How we work</a></div></div></div><div class="container capability-line"><span>AWS</span><span>AZURE</span><span>KUBERNETES</span><span>CLOUD NATIVE</span><span>OPEN SOURCE</span></div></section>
 	<SovereignPlatform lang="en" />
 	<section class="section services"><div class="container"><p class="eyebrow">What we do</p><h2 class="section-heading">Consulting and training, built on the same engineering practice.</h2><div class="service-list">{services.map(service => <a class={`service-row service-row--${service.color}`} href="/services"><span>{service.number}</span><h3>{service.title}</h3><p>{service.text}</p><b>↗</b></a>)}</div></div></section>

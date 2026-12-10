@@ -8,7 +8,7 @@ const groups = [
 	{ n: '04', key: 'Talent', title: 'Technical Talent', intro: 'Add specialist capability with a delivery model that fits your organization.', color: 'purple' },
 ];
 ---
-<SiteLayout lang="en" title="Services | Ayti.Tech" description="Cloud, platform engineering, DevOps and enterprise technical training services.">
+<SiteLayout lang="en" title="Cloud, DevOps & Platform Engineering Services | Ayti.Tech" description="Cloud migration, DevOps consulting, platform engineering and managed cloud services. Strategy to production with knowledge transfer.">
 	<section class="hero"><div class="container"><p class="eyebrow">Services</p><h1>From strategy<br />to production.</h1><p>Technical services that leave behind working systems and capable teams.</p></div></section>
 	{groups.map(g=><section class={`group ${g.color}`}><div class="container grid"><div><span>{g.n}</span><h2>{g.title}</h2><p>{g.intro}</p></div><ul>{services.filter(service => service.group === g.key).map(service=><li><a href={`/services/${service.slug}`}>{service.en.title}<span>↗</span></a></li>)}</ul></div></section>)}
 	<section class="section method"><div class="container"><p class="eyebrow">Our model</p><h2 class="section-heading">Understand the system. Change it together.</h2><div class="steps"><p><b>01 · Discover</b><span>Establish the current architecture, flows and outcomes with evidence.</span></p><p><b>02 · Design</b><span>Make decisions, ownership and success measures explicit.</span></p><p><b>03 · Deliver</b><span>Implement with your team and make the knowledge durable.</span></p></div></div></section>
