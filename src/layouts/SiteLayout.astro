@@ -4,28 +4,50 @@ import '../styles/global.css';
 interface Props {
 	title: string;
 	description: string;
-	lang?: 'tr' | 'en';
+	lang?: 'tr' | 'en' | 'de';
 	type?: 'website' | 'article';
 	schema?: Record<string, unknown>;
 }
 
 const { title, description, lang = 'en', type = 'website', schema } = Astro.props;
-const isEnglish = lang === 'en';
+const PREFIX: Record<string, string> = { en: '', tr: '/tr', de: '/de' };
+const prefix = PREFIX[lang] ?? '';
 const isLegacyEnglishPath = Astro.url.pathname === '/en/' || Astro.url.pathname.startsWith('/en/');
-const prefix = isEnglish ? '' : '/tr';
-const normalizedPath = Astro.url.pathname.replace(/^\/en(?=\/|$)/, '') || '/';
-const alternatePath = isEnglish
-	? `/tr${normalizedPath === '/' ? '/' : normalizedPath}`
-	: Astro.url.pathname.replace(/^\/tr(?=\/|$)/, '') || '/';
-const englishPath = isEnglish ? normalizedPath : alternatePath;
-const turkishPath = isEnglish ? alternatePath : Astro.url.pathname;
-const canonicalPath = isEnglish ? englishPath : turkishPath;
-const canonicalUrl = new URL(canonicalPath, Astro.site ?? Astro.url.origin);
-const englishUrl = new URL(englishPath, Astro.site ?? Astro.url.origin);
-const turkishUrl = new URL(turkishPath, Astro.site ?? Astro.url.origin);
+const normalizedPath = Astro.url.pathname.replace(/^\/(en|tr|de)(?=\/|$)/, '') || '/';
+const pathFor = (l: string) => (PREFIX[l] ?? '') + normalizedPath;
+const urlFor = (l: string) => new URL(pathFor(l), Astro.site ?? Astro.url.origin);
+const canonicalUrl = urlFor(lang);
+const englishUrl = urlFor('en');
+const turkishUrl = urlFor('tr');
+const germanUrl = urlFor('de');
 const socialImageUrl = new URL('/og-image.png', Astro.site ?? Astro.url.origin);
 const organizationId = new URL('/#organization', Astro.site ?? Astro.url.origin).href;
 const websiteId = new URL('/#website', Astro.site ?? Astro.url.origin).href;
+
+const ui = {
+	en: {
+		navLabel: 'Primary navigation', mobileNavLabel: 'Mobile navigation',
+		services: 'Services', training: 'Training', insights: 'Insights', media: 'Media', about: 'About',
+		menu: 'Menu', talk: 'Talk to us', homeLabel: 'Ayti.Tech home',
+		startConv: 'Start a conversation', letsMake: 'Let’s make the complex workable.', book: 'Book a meeting',
+		ogAlt: 'Ayti.Tech — Cloud Native under your control', locale: 'en_US', locAlt: 'tr_TR',
+	},
+	tr: {
+		navLabel: 'Ana menü', mobileNavLabel: 'Mobil menü',
+		services: 'Hizmetler', training: 'Eğitim', insights: 'İçgörüler', media: 'Medya', about: 'Hakkımızda',
+		menu: 'Menü', talk: 'Görüşelim', homeLabel: 'Ayti.Tech ana sayfa',
+		startConv: 'Bir görüşme başlatın', letsMake: 'Karmaşık olanı çalışır hale getirelim.', book: 'Görüşme planla',
+		ogAlt: 'Ayti.Tech — Cloud Native, kontrol sizde', locale: 'tr_TR', locAlt: 'en_US',
+	},
+	de: {
+		navLabel: 'Hauptnavigation', mobileNavLabel: 'Mobile Navigation',
+		services: 'Leistungen', training: 'Schulungen', insights: 'Einblicke', media: 'Medien', about: 'Über uns',
+		menu: 'Menü', talk: 'Sprechen Sie uns an', homeLabel: 'Ayti.Tech Startseite',
+		startConv: 'Gespräch beginnen', letsMake: 'Wir machen Komplexes beherrschbar.', book: 'Termin buchen',
+		ogAlt: 'Ayti.Tech — Cloud Native unter Ihrer Kontrolle', locale: 'de_DE', locAlt: 'en_US',
+	},
+}[lang];
+
 const structuredData = {
 	'@context': 'https://schema.org',
 	'@graph': [
@@ -58,7 +80,7 @@ const structuredData = {
 			url: new URL('/', Astro.site ?? Astro.url.origin).href,
 			name: 'Ayti.Tech',
 			publisher: { '@id': organizationId },
-			inLanguage: ['en', 'tr'],
+			inLanguage: ['en', 'tr', 'de'],
 		},
 		...(schema ? [{ ...schema, '@id': `${canonicalUrl.href}#primary`, url: canonicalUrl.href }] : []),
 	],
@@ -78,6 +100,7 @@ const structuredData = {
 		<link rel="canonical" href={canonicalUrl} />
 		<link rel="alternate" hreflang="en" href={englishUrl} />
 		<link rel="alternate" hreflang="tr" href={turkishUrl} />
+		<link rel="alternate" hreflang="de" href={germanUrl} />
 		<link rel="alternate" hreflang="x-default" href={englishUrl} />
 		<link rel="icon" type="image/svg+xml" href="/brand/aytitech.svg" />
 		<meta property="og:type" content={type} />
@@ -88,9 +111,9 @@ const structuredData = {
 		<meta property="og:image" content={socialImageUrl} />
 		<meta property="og:image:width" content="1200" />
 		<meta property="og:image:height" content="630" />
-		<meta property="og:image:alt" content={isEnglish ? 'Ayti.Tech — Cloud Native under your control' : 'Ayti.Tech — Cloud Native, kontrol sizde'} />
-		<meta property="og:locale" content={isEnglish ? 'en_US' : 'tr_TR'} />
-		<meta property="og:locale:alternate" content={isEnglish ? 'tr_TR' : 'en_US'} />
+		<meta property="og:image:alt" content={ui.ogAlt} />
+		<meta property="og:locale" content={ui.locale} />
+		<meta property="og:locale:alternate" content={ui.locAlt} />
 		<meta name="twitter:card" content="summary_large_image" />
 		<meta name="twitter:title" content={title} />
 		<meta name="twitter:description" content={description} />
@@ -108,32 +131,36 @@ const structuredData = {
 	<body>
 		<header class="site-header">
 			<div class="container header-inner">
-				<a class="brand" href={`${prefix}/`} aria-label={isEnglish ? 'Ayti.Tech home' : 'Ayti.Tech ana sayfa'}>
+				<a class="brand" href={`${prefix}/`} aria-label={ui.homeLabel}>
 					<img src="/brand/aytitech.svg" alt="Ayti.Tech" width="157" height="48" />
 				</a>
-				<nav class="desktop-nav" aria-label={isEnglish ? 'Primary navigation' : 'Ana menü'}>
-					<a href={`${prefix}/services`}>{isEnglish ? 'Services' : 'Hizmetler'}</a>
-					<a href={`${prefix}/training`}>{isEnglish ? 'Training' : 'Eğitim'}</a>
-					<a href={`${prefix}/insights`}>{isEnglish ? 'Insights' : 'İçgörüler'}</a>
-					<a href={`${prefix}/media`}>{isEnglish ? 'Media' : 'Medya'}</a>
-					<a href={`${prefix}/about`}>{isEnglish ? 'About' : 'Hakkımızda'}</a>
+				<nav class="desktop-nav" aria-label={ui.navLabel}>
+					<a href={`${prefix}/services`}>{ui.services}</a>
+					<a href={`${prefix}/training`}>{ui.training}</a>
+					<a href={`${prefix}/insights`}>{ui.insights}</a>
+					<a href={`${prefix}/media`}>{ui.media}</a>
+					<a href={`${prefix}/about`}>{ui.about}</a>
 				</nav>
 				<div class="header-actions">
-					<a class="language" href={alternatePath}>{isEnglish ? 'TR' : 'EN'}</a>
-					<a class="contact-link" href="#contact">{isEnglish ? 'Talk to us' : 'Görüşelim'} <span aria-hidden="true">↗</span></a>
+					<span class="language-switch">
+						<a class="language" href={pathFor('en')}>EN</a>
+						<a class="language" href={pathFor('tr')}>TR</a>
+						<a class="language" href={pathFor('de')}>DE</a>
+					</span>
+					<a class="contact-link" href="#contact">{ui.talk} <span aria-hidden="true">↗</span></a>
 				</div>
 				<details class="mobile-nav">
 					<summary>
 						<span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span>
-						<span>{isEnglish ? 'Menu' : 'Menü'}</span>
+						<span>{ui.menu}</span>
 					</summary>
-					<nav aria-label={isEnglish ? 'Mobile navigation' : 'Mobil menü'}>
-						<a href={`${prefix}/services`}>{isEnglish ? 'Services' : 'Hizmetler'} <span aria-hidden="true">↗</span></a>
-						<a href={`${prefix}/training`}>{isEnglish ? 'Training' : 'Eğitim'} <span aria-hidden="true">↗</span></a>
-						<a href={`${prefix}/insights`}>{isEnglish ? 'Insights' : 'İçgörüler'} <span aria-hidden="true">↗</span></a>
-						<a href={`${prefix}/media`}>{isEnglish ? 'Media' : 'Medya'} <span aria-hidden="true">↗</span></a>
-						<a href={`${prefix}/about`}>{isEnglish ? 'About' : 'Hakkımızda'} <span aria-hidden="true">↗</span></a>
-						<a href={`${prefix}/#contact`}>{isEnglish ? 'Talk to us' : 'Görüşelim'} <span aria-hidden="true">↘</span></a>
+					<nav aria-label={ui.mobileNavLabel}>
+						<a href={`${prefix}/services`}>{ui.services} <span aria-hidden="true">↗</span></a>
+						<a href={`${prefix}/training`}>{ui.training} <span aria-hidden="true">↗</span></a>
+						<a href={`${prefix}/insights`}>{ui.insights} <span aria-hidden="true">↗</span></a>
+						<a href={`${prefix}/media`}>{ui.media} <span aria-hidden="true">↗</span></a>
+						<a href={`${prefix}/about`}>{ui.about} <span aria-hidden="true">↗</span></a>
+						<a href={`${prefix}/#contact`}>{ui.talk} <span aria-hidden="true">↘</span></a>
 					</nav>
 				</details>
 			</div>
@@ -142,18 +169,18 @@ const structuredData = {
 		<footer id="contact" class="site-footer">
 			<div class="container footer-grid">
 				<div>
-					<p class="eyebrow">{isEnglish ? 'Start a conversation' : 'Bir görüşme başlatın'}</p>
-					<h2>{isEnglish ? 'Let’s make the complex workable.' : 'Karmaşık olanı çalışır hale getirelim.'}</h2>
+					<p class="eyebrow">{ui.startConv}</p>
+					<h2>{ui.letsMake}</h2>
 				</div>
 				<div class="contact-actions">
-					<a class="button" href="https://bookings.cloud.microsoft/book/AytiTech1@ottoo.com/">{isEnglish ? 'Book a meeting' : 'Görüşme planla'} <span aria-hidden="true">↗</span></a>
+					<a class="button" href="https://bookings.cloud.microsoft/book/AytiTech1@ottoo.com/">{ui.book} <span aria-hidden="true">↗</span></a>
 					<a href="https://wa.me/905423870968">WhatsApp</a>
 					<a href="mailto:iletisim@ayti.tech">iletisim@ayti.tech</a>
 				</div>
 			</div>
 			<div class="container footer-bottom">
 				<span class="ottoo"><img src="/brand/ottoo.svg" alt="Ottoo" /> © {new Date().getFullYear()} Ottoo Yazılım A.Ş.</span>
-				<span>{isEnglish ? 'Istanbul · Berlin' : 'İstanbul · Berlin'}</span>
+				<span>Istanbul · Berlin</span>
 			</div>
 		</footer>
 	</body>
@@ -168,6 +195,8 @@ const structuredData = {
 	.desktop-nav a, .language { color: #3e4844; font-size: .88rem; font-weight: 700; text-decoration: none; }
 	.desktop-nav a:hover { color: var(--ink); }
 	.header-actions { display: flex; align-items: center; gap: 20px; }
+	.language-switch { display: flex; gap: 10px; }
+	.language-switch .language { font-size: .78rem; }
 	.contact-link { font-size: .88rem; font-weight: 800; text-decoration: none; }
 	.mobile-nav { display: none; }
 	.site-footer { padding: 84px 0 26px; background: var(--signal); }

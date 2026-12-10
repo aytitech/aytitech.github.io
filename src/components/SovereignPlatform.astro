@@ -1,40 +1,64 @@
 ---
-interface Props { lang?: 'en' | 'tr'; }
+interface Props { lang?: 'en' | 'tr' | 'de'; }
 const { lang = 'en' } = Astro.props;
-const isEnglish = lang === 'en';
-const href = isEnglish ? '/services/sovereign-cloud-native-platform' : '/tr/services/sovereign-cloud-native-platform';
-const environments = isEnglish
-	? ['Your data center', 'European cloud provider', 'Public cloud']
-	: ['Kendi veri merkeziniz', 'Avrupa merkezli cloud provider', 'Public cloud'];
+const prefix = lang === 'en' ? '' : `/${lang}`;
+const href = `${prefix}/services/sovereign-cloud-native-platform`;
+const t = {
+	en: {
+		featured: 'Featured service', headline: 'Cloud Native. Under your control.',
+		lead: 'We design, build and operate a modern application platform wherever your data and workloads need to live, using open-source foundations and portable Cloud Native practices.',
+		b1: 'Data residency and operational control', b2: 'Reduced provider dependency', b3: 'Managed operations and team enablement',
+		cta: 'Explore the platform service', mapLabel: 'RUN WHERE YOU CHOOSE',
+		env: ['Your data center', 'European cloud provider', 'Public cloud'],
+		layer: 'Sovereign platform layer', yourData: 'Your data', yourPolicies: 'Your policies', yourModel: 'Your operating model',
+		aria: 'Supported infrastructure and platform layers',
+	},
+	tr: {
+		featured: 'Öne çıkan hizmet', headline: 'Cloud Native. Kontrol sizde.',
+		lead: 'Veriniz ve workload’larınız nerede bulunması gerekiyorsa, açık kaynak temeller ve taşınabilir Cloud Native pratiklerle modern uygulama platformunuzu tasarlar, kurar ve işletiriz.',
+		b1: 'Veri konumu ve operasyonel kontrol', b2: 'Azaltılmış provider bağımlılığı', b3: 'Yönetilen operasyon ve ekip yetkinleştirme',
+		cta: 'Platform hizmetini keşfedin', mapLabel: 'SEÇTİĞİNİZ ORTAMDA ÇALIŞIR',
+		env: ['Kendi veri merkeziniz', 'Avrupa merkezli cloud provider', 'Public cloud'],
+		layer: 'Egemen platform katmanı', yourData: 'Veriniz', yourPolicies: 'Politikalarınız', yourModel: 'İşletim modeliniz',
+		aria: 'Desteklenen altyapı ve platform katmanları',
+	},
+	de: {
+		featured: 'Empfohlene Leistung', headline: 'Cloud Native. Unter Ihrer Kontrolle.',
+		lead: 'Wir entwerfen, bauen und betreiben eine moderne Anwendungsplattform dort, wo Ihre Daten und Workloads liegen müssen – auf Open-Source-Basis und mit portablen Cloud-Native-Praktiken.',
+		b1: 'Datenresidenz und operative Kontrolle', b2: 'Geringere Provider-Abhängigkeit', b3: 'Gemanagte Operationen und Team-Enablement',
+		cta: 'Plattform-Leistung entdecken', mapLabel: 'BETRIEB, WO SIE MÖCHTEN',
+		env: ['Ihr Rechenzentrum', 'Europäischer Cloud-Anbieter', 'Public Cloud'],
+		layer: 'Souveräne Plattform-Schicht', yourData: 'Ihre Daten', yourPolicies: 'Ihre Richtlinien', yourModel: 'Ihr Betriebsmodell',
+		aria: 'Unterstützte Infrastruktur- und Plattform-Schichten',
+	},
+}[lang];
 const platform = ['Kubernetes', 'GitOps', 'IaC', 'Observability', 'DevSecOps'];
 ---
 <section class="sovereign">
 	<div class="container sovereign-grid">
 		<div class="sovereign-copy">
-			<p class="eyebrow">{isEnglish ? 'Featured service' : 'Öne çıkan hizmet'}</p>
-			<h2>{isEnglish ? 'Cloud Native. Under your control.' : 'Cloud Native. Kontrol sizde.'}</h2>
-			<p class="lead">{isEnglish
-				? 'We design, build and operate a modern application platform wherever your data and workloads need to live, using open-source foundations and portable Cloud Native practices.'
-				: 'Veriniz ve workload’larınız nerede bulunması gerekiyorsa, açık kaynak temeller ve taşınabilir Cloud Native pratiklerle modern uygulama platformunuzu tasarlar, kurar ve işletiriz.'}</p>
+			<p class="eyebrow">{t.featured}</p>
+			<h2>{t.headline}</h2>
+			<p class="lead">{t.lead}</p>
 			<ul>
-				<li>{isEnglish ? 'Data residency and operational control' : 'Veri konumu ve operasyonel kontrol'}</li>
-				<li>{isEnglish ? 'Reduced provider dependency' : 'Azaltılmış provider bağımlılığı'}</li>
-				<li>{isEnglish ? 'Managed operations and team enablement' : 'Yönetilen operasyon ve ekip yetkinleştirme'}</li>
+				<li>{t.b1}</li>
+				<li>{t.b2}</li>
+				<li>{t.b3}</li>
 			</ul>
-			<a class="button" href={href}>{isEnglish ? 'Explore the platform service' : 'Platform hizmetini keşfedin'} <span aria-hidden="true">→</span></a>
+			<a class="button" href={href}>{t.cta} <span aria-hidden="true">→</span></a>
 		</div>
-		<div class="platform-map" aria-label={isEnglish ? 'Supported infrastructure and platform layers' : 'Desteklenen altyapı ve platform katmanları'}>
-			<div class="map-label">{isEnglish ? 'RUN WHERE YOU CHOOSE' : 'SEÇTİĞİNİZ ORTAMDA ÇALIŞIR'}</div>
-			<div class="environment-row">{environments.map(environment => <span>{environment}</span>)}</div>
+		<div class="platform-map" aria-label={t.aria}>
+			<div class="map-label">{t.mapLabel}</div>
+			<div class="environment-row">{t.env.map(environment => <span>{environment}</span>)}</div>
 			<div class="connector" aria-hidden="true"></div>
 			<div class="platform-layer">
-				<strong>{isEnglish ? 'Sovereign platform layer' : 'Egemen platform katmanı'}</strong>
+				<strong>{t.layer}</strong>
 				<div>{platform.map(item => <span>{item}</span>)}</div>
 			</div>
 			<div class="control-row">
-				<span>{isEnglish ? 'Your data' : 'Veriniz'}</span>
-				<span>{isEnglish ? 'Your policies' : 'Politikalarınız'}</span>
-				<span>{isEnglish ? 'Your operating model' : 'İşletim modeliniz'}</span>
+				<span>{t.yourData}</span>
+				<span>{t.yourPolicies}</span>
+				<span>{t.yourModel}</span>
 			</div>
 		</div>
 	</div>

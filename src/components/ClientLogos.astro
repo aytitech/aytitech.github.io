@@ -1,6 +1,7 @@
 ---
-interface Props { lang?: 'en' | 'tr'; }
+interface Props { lang?: 'en' | 'tr' | 'de'; }
 const { lang = 'en' } = Astro.props;
+const label = lang === 'en' ? 'Teams we have worked with' : lang === 'tr' ? 'Birlikte çalıştığımız ekipler' : 'Teams, mit denen wir gearbeitet haben';
 const clients = [
 	{ src: '/clients/akbank.png', alt: 'Akbank' },
 	{ src: '/clients/siemens.png', alt: 'Siemens' },
@@ -11,7 +12,7 @@ const clients = [
 ---
 <section class="clients" aria-labelledby="clients-heading">
 	<div class="container">
-		<p id="clients-heading" class="eyebrow">{lang === 'en' ? 'Teams we have worked with' : 'Birlikte çalıştığımız ekipler'}</p>
+		<p id="clients-heading" class="eyebrow">{label}</p>
 		<div class="client-grid">
 			{clients.map(client => <div><img src={client.src} alt={client.alt} /></div>)}
 		</div>
