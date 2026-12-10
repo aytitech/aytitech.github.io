@@ -7,8 +7,8 @@ export interface LocalizedService {
 
 export interface Service {
 	slug: string;
-	group: 'Cloud' | 'DevOps' | 'Platform' | 'Talent';
-	color: 'yellow' | 'teal' | 'blue' | 'purple';
+	group: 'Cloud' | 'DevOps' | 'Platform' | 'Talent' | 'AI';
+	color: 'yellow' | 'teal' | 'blue' | 'purple' | 'pink';
 	en: LocalizedService;
 	tr: LocalizedService;
 	de: LocalizedService;
@@ -92,5 +92,23 @@ export const services: Service[] = [
 		en: { title: 'Technology Outsourcing', summary: 'Add accountable technical delivery capacity without building every capability internally.', capabilities: ['Scope and delivery-model design', 'Managed engineering capacity', 'Governance, reporting and knowledge transfer'], outcomes: ['Predictable delivery capacity', 'Access to multidisciplinary expertise', 'Knowledge retained by the organization'] },
 		tr: { title: 'Teknoloji Dış Kaynak Kullanımı', summary: 'Her yetkinliği içeride kurmadan sorumluluk alan teknik teslimat kapasitesi ekleyin.', capabilities: ['Kapsam ve teslimat modeli tasarımı', 'Yönetilen mühendislik kapasitesi', 'Governance, raporlama ve bilgi transferi'], outcomes: ['Öngörülebilir teslimat kapasitesi', 'Çok disiplinli uzmanlığa erişim', 'Organizasyonda kalan bilgi'] },
 		de: { title: 'Technologie-Outsourcing', summary: 'Fügen Sie verantwortliche technische Lieferkapazität hinzu, ohne jede Fähigkeit intern aufzubauen.', capabilities: ['Scope- und Delivery-Modell-Design', 'Gemanagte Engineering-Kapazität', 'Governance, Reporting und Wissenstransfer'], outcomes: ['Vorhersehbare Lieferkapazität', 'Zugang zu multidisziplinärer Expertise', 'Wissen bleibt in der Organisation'] },
+	},
+	{
+		slug: 'ai-platform-engineering', group: 'AI', color: 'pink',
+		en: { title: 'AI Platform Engineering', summary: 'Run AI and ML workloads reliably on Kubernetes with GPU infrastructure, model serving and inference at scale.', capabilities: ['GPU infrastructure and scheduling on Kubernetes', 'Model serving and inference platforms', 'Vector databases and RAG infrastructure', 'Cost and capacity optimization for AI workloads'], outcomes: ['Reliable, scalable AI infrastructure', 'Faster time-to-production for models', 'Controlled GPU and infrastructure spend'] },
+		tr: { title: 'AI Platform Mühendisliği', summary: 'GPU altyapısı, model serving ve ölçekli inference ile AI/ML iş yüklerini Kubernetes üzerinde güvenilir şekilde çalıştırın.', capabilities: ['Kubernetes üzerinde GPU altyapısı ve scheduling', 'Model serving ve inference platformları', 'Vector database ve RAG altyapısı', 'AI iş yükleri için maliyet ve kapasite optimizasyonu'], outcomes: ['Güvenilir, ölçeklenebilir AI altyapısı', 'Modeller için daha hızlı production süresi', 'Kontrollü GPU ve altyapı harcaması'] },
+		de: { title: 'AI Platform Engineering', summary: 'Betreiben Sie AI- und ML-Workloads zuverlässig auf Kubernetes mit GPU-Infrastruktur, Model Serving und Inference in großem Maßstab.', capabilities: ['GPU-Infrastruktur und Scheduling auf Kubernetes', 'Model-Serving- und Inference-Plattformen', 'Vektordatenbanken und RAG-Infrastruktur', 'Kosten- und Kapazitätsoptimierung für AI-Workloads'], outcomes: ['Zuverlässige, skalierbare AI-Infrastruktur', 'Schnellere Time-to-Production für Modelle', 'Kontrollierte GPU- und Infrastrukturkosten'] },
+	},
+	{
+		slug: 'mlops', group: 'AI', color: 'pink',
+		en: { title: 'MLOps (Machine Learning Operations)', summary: 'Take machine learning from experiment to production with automated pipelines, CI/CD and model lifecycle management.', capabilities: ['ML pipeline design and automation', 'CI/CD for ML and model registry', 'Model monitoring, drift and retraining', 'Reproducibility and experiment tracking'], outcomes: ['Shorter model deployment cycles', 'Reliable, observable models in production', 'Governed and reproducible ML workflows'] },
+		tr: { title: 'MLOps (Machine Learning Operations)', summary: 'Otomatik pipeline’lar, CI/CD ve model yaşam döngüsü yönetimiyle makine öğrenmesini deneyden production’a taşıyın.', capabilities: ['ML pipeline tasarımı ve otomasyonu', 'ML için CI/CD ve model registry', 'Model monitoring, drift ve retraining', 'Tekrar üretilebilirlik ve experiment tracking'], outcomes: ['Daha kısa model dağıtım döngüleri', 'Production’da güvenilir, gözlemlenebilir modeller', 'Yönetilen ve tekrar üretilebilir ML iş akışları'] },
+		de: { title: 'MLOps (Machine Learning Operations)', summary: 'Bringen Sie Machine Learning vom Experiment in die Produktion mit automatisierten Pipelines, CI/CD und Model-Lifecycle-Management.', capabilities: ['ML-Pipeline-Design und Automatisierung', 'CI/CD für ML und Model Registry', 'Model Monitoring, Drift und Retraining', 'Reproduzierbarkeit und Experiment-Tracking'], outcomes: ['Kürzere Model-Deployment-Zyklen', 'Zuverlässige, beobachtbare Modelle in Produktion', 'Gemanagte und reproduzierbare ML-Workflows'] },
+	},
+	{
+		slug: 'ai-governance-compliance', group: 'AI', color: 'pink',
+		en: { title: 'AI Governance & Compliance', summary: 'Deploy AI responsibly and stay ahead of regulation with governance, risk controls and EU AI Act readiness.', capabilities: ['AI governance framework and policies', 'EU AI Act readiness and risk classification', 'Model, data and supply-chain controls', 'Auditability, logging and reporting'], outcomes: ['Compliant, auditable AI systems', 'Reduced legal and operational risk', 'Trustworthy AI for customers and regulators'] },
+		tr: { title: 'AI Governance ve Uyum', summary: 'Governance, risk kontrolleri ve EU AI Act hazırlığıyla yapay zekayı sorumlu şekilde devreye alın ve regülasyonun önünde kalın.', capabilities: ['AI governance çerçevesi ve politikalar', 'EU AI Act hazırlığı ve risk sınıflandırması', 'Model, veri ve tedarik zinciri kontrolleri', 'Denetlenebilirlik, loglama ve raporlama'], outcomes: ['Uyumlu, denetlenebilir AI sistemleri', 'Azalan hukuki ve operasyonel risk', 'Müşteriler ve düzenleyiciler için güvenilir AI'] },
+		de: { title: 'AI Governance & Compliance', summary: 'Setzen Sie KI verantwortungsvoll ein und bleiben Sie mit Governance, Risikokontrollen und EU-AI-Act-Readiness der Regulierung voraus.', capabilities: ['AI-Governance-Framework und Richtlinien', 'EU-AI-Act-Readiness und Risikoklassifizierung', 'Modell-, Daten- und Lieferketten-Kontrollen', 'Prüfbarkeit, Logging und Reporting'], outcomes: ['Konforme, prüfbare KI-Systeme', 'Geringeres rechtliches und operatives Risiko', 'Vertrauenswürdige KI für Kunden und Aufsichtsbehörden'] },
 	},
 ];
