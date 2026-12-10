@@ -97,6 +97,13 @@ const structuredData = {
 		<meta name="twitter:image" content={socialImageUrl} />
 		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
 		<title>{title}</title>
+		<script async src="https://www.googletagmanager.com/gtag/js?id=G-WNV17QXD5T" is:inline></script>
+		<script is:inline>
+			window.dataLayer = window.dataLayer || [];
+			function gtag(){dataLayer.push(arguments);}
+			gtag("js", new Date());
+			gtag("config", "G-WNV17QXD5T");
+		</script>
 	</head>
 	<body>
 		<header class="site-header">
